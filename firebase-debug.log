@@ -1,0 +1,64 @@
+[debug] [2026-08-18T15:05:27.254Z] ----------------------------------------------------------------------
+[debug] [2026-08-18T15:05:27.258Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\dimas\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2026-08-18T15:05:27.259Z] CLI Version:   15.27.0
+[debug] [2026-08-18T15:05:27.259Z] Platform:      win32
+[debug] [2026-08-18T15:05:27.259Z] Node Version:  v22.14.0
+[debug] [2026-08-18T15:05:27.260Z] Detected Agent: unknown
+[debug] [2026-08-18T15:05:27.260Z] Time:          Tue Aug 18 2026 22:05:27 GMT+0700 (Western Indonesia Time)
+[debug] [2026-08-18T15:05:27.260Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\dimas\dryn\THE NEXT 180 project\FileStudio PRO
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-08-18T15:05:40.454Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-08-18T15:05:40.455Z] > authorizing via signed-in user (dimaskresnaadryan2016@gmail.com)
+[debug] [2026-08-18T15:05:40.467Z] Checked if tokens are valid: true, expires at: 1787069091984
+[debug] [2026-08-18T15:05:40.468Z] Checked if tokens are valid: true, expires at: 1787069091984
+[debug] [2026-08-18T15:05:40.470Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro [none]
+[debug] [2026-08-18T15:05:40.936Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro 200
+[debug] [2026-08-18T15:05:40.936Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro {"projectId":"filestudio-pro","projectNumber":"879335297847","displayName":"FileStudio PRO","name":"projects/filestudio-pro","resources":{"hostingSite":"filestudio-pro"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_72621740-8766-4dc7-bc5a-acecb05e40f8"}
+[info] i  Using project filestudio-pro (FileStudio PRO) . 
+[info] 
+=== Hosting Setup
+[debug] [2026-08-18T15:05:40.963Z] Checked if tokens are valid: true, expires at: 1787069091984
+[debug] [2026-08-18T15:05:40.963Z] Checked if tokens are valid: true, expires at: 1787069091984
+[debug] [2026-08-18T15:05:40.964Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro [none]
+[debug] [2026-08-18T15:05:41.362Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro 200
+[debug] [2026-08-18T15:05:41.363Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/filestudio-pro {"projectId":"filestudio-pro","projectNumber":"879335297847","displayName":"FileStudio PRO","name":"projects/filestudio-pro","resources":{"hostingSite":"filestudio-pro"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_72621740-8766-4dc7-bc5a-acecb05e40f8"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
+[info] 
+[info] i  Didn't detect a .git folder. Assuming C:\Users\dimas\dryn\THE NEXT 180 project\FileStudio PRO is the project root. 
+[info] i  Authorizing with GitHub to upload your service account to a GitHub repository's secrets store. 
+[info] 
+[info] Visit this URL on this device to log in:
+[info] https://github.com/login/oauth/authorize?client_id=89cf50f02ac6aaed3484&state=621221888&redirect_uri=http%3A%2F%2Flocalhost%3A9005&scope=read%3Auser%20repo%20public_repo
+[info] 
+[info] Waiting for authentication...
+[debug] [2026-08-18T15:06:57.948Z] >>> [apiv2][query] POST https://github.com/login/oauth/access_token [none]
+[debug] [2026-08-18T15:06:57.948Z] >>> [apiv2][body] POST https://github.com/login/oauth/access_token [stream]
+[debug] [2026-08-18T15:06:58.465Z] <<< [apiv2][status] POST https://github.com/login/oauth/access_token 200
+[debug] [2026-08-18T15:06:58.466Z] <<< [apiv2][body] POST https://github.com/login/oauth/access_token {"access_token":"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","token_type":"bearer","scope":"read:user,repo"}
+[debug] [2026-08-18T15:06:58.471Z] >>> [apiv2][query] GET https://api.github.com/user [none]
+[debug] [2026-08-18T15:06:59.065Z] <<< [apiv2][status] GET https://api.github.com/user 200
+[debug] [2026-08-18T15:06:59.066Z] <<< [apiv2][body] GET https://api.github.com/user {"login":"Dimasadryan19","id":147464052,"node_id":"U_kgDOCMofdA","avatar_url":"https://avatars.githubusercontent.com/u/147464052?v=4","gravatar_id":"","url":"https://api.github.com/users/Dimasadryan19","html_url":"https://github.com/Dimasadryan19","followers_url":"https://api.github.com/users/Dimasadryan19/followers","following_url":"https://api.github.com/users/Dimasadryan19/following{/other_user}","gists_url":"https://api.github.com/users/Dimasadryan19/gists{/gist_id}","starred_url":"https://api.github.com/users/Dimasadryan19/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/Dimasadryan19/subscriptions","organizations_url":"https://api.github.com/users/Dimasadryan19/orgs","repos_url":"https://api.github.com/users/Dimasadryan19/repos","events_url":"https://api.github.com/users/Dimasadryan19/events{/privacy}","received_events_url":"https://api.github.com/users/Dimasadryan19/received_events","type":"User","user_view_type":"private","site_admin":false,"name":"DRYN","company":null,"blog":"","location":null,"email":null,"hireable":null,"bio":null,"twitter_username":null,"notification_email":null,"public_repos":15,"public_gists":0,"followers":0,"following":2,"created_at":"2023-10-10T03:17:03Z","updated_at":"2026-08-18T14:03:34Z","private_gists":0,"total_private_repos":0,"owned_private_repos":0,"disk_usage":26663,"collaborators":0,"two_factor_authentication":false,"plan":{"name":"free","space":976562499,"collaborators":0,"private_repos":10000}}
+[info] 
+[info] +  Success! Logged into GitHub as Dimasadryan19 
+[info] 

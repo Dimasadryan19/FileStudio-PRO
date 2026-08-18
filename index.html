@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FileStudio Pro - Ultimate File & PDF Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js for PDF rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <!-- pdf-lib for PDF manipulation and merging -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- jsPDF for creating PDFs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- JSZip for batch downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+        .drag-active { border-color: #6366f1 !important; background-color: #eef2ff !important; transform: scale(1.01); }
+        .gradient-bg { background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 50%, #06b6d4 100%); }
+    </style>
+</head>
+<body class="h-full bg-slate-900 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer group" onclick="switchTab('home')">
+                <div class="w-12 h-12 rounded-2xl gradient-bg flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-layer-group text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-400 via-sky-400 to-teal-400 bg-clip-text text-transparent">FileStudio Pro</h1>
+                    <p class="text-xs text-slate-400 font-medium">Professional Document & Media Suite</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-2 bg-slate-800/60 p-1.5 rounded-xl border border-slate-700/60">
+                <button onclick="switchTab('home')" id="nav-home" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-indigo-600 shadow-sm transition-all">Beranda</button>
+                <button onclick="switchTab('tools')" id="nav-tools" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all">Alat Studio</button>
+                <button onclick="switchTab('about')" id="nav-about" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-slate-700/50 transition-all">Tentang</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950">
+        
+        <!-- HOME / LANDING VIEW -->
+        <div id="view-home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <!-- Hero Banner -->
+            <div class="text-center max-w-3xl mx-auto mb-20 relative">
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-6 shadow-sm">
+                    <i class="fa-solid fa-bolt mr-2 text-indigo-400"></i> 100% Aman & Berjalan di Browser Lokal Anda
+                </span>
+                <h2 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6 leading-tight">
+                    Solusi Pintar Kelola <span class="bg-gradient-to-r from-indigo-400 via-sky-400 to-teal-400 bg-clip-text text-transparent">Dokumen & Berkas</span>
+                </h2>
+                <p class="text-lg text-slate-300 max-w-2xl mx-auto font-normal mb-10 leading-relaxed">
+                    Ubah format file, gabungkan dokumen PDF, ekstrak teks, hingga atur posisi dan hapus halaman PDF secara instan tanpa perlu mengunduh aplikasi tambahan.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="switchTab('tools')" class="px-8 py-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm rounded-2xl shadow-xl shadow-indigo-500/25 transition-all flex items-center space-x-3 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        <span>Jelajahi Alat Studio Sekarang</span>
+                    </button>
+                    <button onclick="switchTab('about')" class="px-8 py-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm rounded-2xl border border-slate-700 transition-all">
+                        Pelajari Keamanan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features Highlights (Home Only) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                <div class="bg-slate-800/40 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/60 shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-2xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Privasi Terjaga 100%</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Semua file diproses langsung di peramban menggunakan WebAssembly dan Javascript lokal. Berkas Anda tidak pernah diunggah ke server lain.</p>
+                </div>
+                <div class="bg-slate-800/40 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/60 shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-sky-500/10 text-sky-400 border border-sky-500/20 flex items-center justify-center text-2xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-bolt-lightning"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Performa Kilat</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Nikmati pemrosesan instan tanpa antrean server. Konversi halaman PDF, penggabungan gambar, hingga atur urutan halaman langsung jadi dalam hitungan detik.</p>
+                </div>
+                <div class="bg-slate-800/40 backdrop-blur-sm rounded-3xl p-8 border border-slate-700/60 shadow-xl">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center text-2xl mb-6 shadow-inner">
+                        <i class="fa-solid fa-toolbox"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lengkap & Serbaguna</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Tersedia ragam alat dari PDF ke Gambar, Gambar ke PDF, Merge PDF, PDF ke Word, hingga pengatur halaman PDF interaktif.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLS DIRECTORY VIEW (Alat Studio) -->
+        <div id="view-tools" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 hidden">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 mb-4">
+                    <i class="fa-solid fa-layer-group mr-2"></i> Direktori Berkas & Konverter
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">Pilih Alat Studio</h2>
+                <p class="text-slate-400 text-sm">Pilih utilitas yang Anda butuhkan di bawah ini untuk mulai memproses dokumen secara instan.</p>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <!-- Tool 1: PDF to Image -->
+                <div onclick="openTool('pdf-to-img')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl group-hover:bg-amber-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-file-image"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">PDF ke Gambar</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Ekstrak setiap halaman dokumen PDF menjadi file gambar berkualitas tinggi format PNG atau JPG.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Konversi</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Tool 2: Image to PDF -->
+                <div onclick="openTool('img-to-pdf')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/5 rounded-full blur-2xl group-hover:bg-emerald-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-images"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Gambar ke PDF</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Gabungkan beberapa foto atau tangkapan layar (JPG, PNG) menjadi satu dokumen PDF tersusun rapi.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Konversi</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Tool 3: PDF Merge -->
+                <div onclick="openTool('merge-pdf')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl group-hover:bg-purple-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-object-ungroup"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Gabungkan PDF</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Satukan beberapa file dokumen PDF terpisah menjadi satu file PDF utuh dengan urutan yang fleksibel.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Gabung</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Tool 4: PDF to Word -->
+                <div onclick="openTool('pdf-to-word')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-file-word"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">PDF ke Word</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Ekstrak teks dan konten dari file PDF ke dalam format dokumen Word (.doc/.docx) siap edit.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Konversi</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Tool 5: Word to PDF -->
+                <div onclick="openTool('word-to-pdf')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl group-hover:bg-cyan-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Word ke PDF</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Ubah catatan atau dokumen teks Anda secara instan menjadi format dokumen standar PDF profesional.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Konversi</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+
+                <!-- Tool 6: Edit PDF -->
+                <div onclick="openTool('edit-pdf')" class="group bg-slate-800/50 backdrop-blur-sm rounded-3xl p-7 border border-slate-700/80 shadow-xl hover:shadow-indigo-500/10 hover:border-indigo-500/50 transition-all duration-300 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-rose-500/5 rounded-full blur-2xl group-hover:bg-rose-500/10 transition-colors"></div>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center text-2xl mb-5 group-hover:scale-110 group-hover:rotate-3 transition-transform shadow-inner">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">Atur Posisi & Hapus Halaman PDF</h3>
+                        <p class="text-sm text-slate-400 mb-6 leading-relaxed">Ubah urutan posisi halaman atau hapus halaman yang tidak diinginkan dari file PDF Anda.</p>
+                    </div>
+                    <div class="flex items-center text-sm font-semibold text-indigo-400 group-hover:translate-x-2 transition-transform">
+                        <span>Mulai Atur</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKSPACE VIEW (Dynamic Tool Interface) -->
+        <div id="view-workspace" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
+            <!-- Back Button -->
+            <button onclick="switchTab('tools')" class="inline-flex items-center text-sm font-semibold text-slate-400 hover:text-white mb-6 transition-colors group">
+                <div class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mr-2 group-hover:-translate-x-1 transition-transform">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                </div>
+                Kembali ke Alat Studio
+            </button>
+
+            <!-- Tool Header Container -->
+            <div class="bg-slate-800/80 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-8 mb-6">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div id="workspace-icon" class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-2xl shadow-inner">
+                        <i class="fa-solid fa-file"></i>
+                    </div>
+                    <div>
+                        <h2 id="workspace-title" class="text-2xl font-extrabold text-white">Nama Alat</h2>
+                        <p id="workspace-desc" class="text-sm text-slate-400">Deskripsi alat di sini.</p>
+                    </div>
+                </div>
+
+                <!-- Dropzone Area -->
+                <div id="dropzone" class="border-2 border-dashed border-slate-600 rounded-2xl p-10 text-center bg-slate-900/50 hover:bg-slate-900/80 hover:border-indigo-500 transition-all duration-300 cursor-pointer relative">
+                    <input type="file" id="file-input" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" multiple>
+                    <div class="flex flex-col items-center pointer-events-none">
+                        <div class="w-20 h-20 rounded-3xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-3xl mb-4 shadow-inner">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <p class="text-base font-bold text-slate-200 mb-1">Seret & letakkan berkas di sini, atau <span class="text-indigo-400 underline underline-offset-4">pilih berkas</span></p>
+                        <p id="dropzone-hint" class="text-xs text-slate-400">Mendukung format PDF, PNG, JPG</p>
+                    </div>
+                </div>
+
+                <!-- File Preview / Queue List -->
+                <div id="file-queue-container" class="mt-6 hidden">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Berkas Terpilih (<span id="queue-count" class="text-indigo-400">0</span>)</h4>
+                        <button onclick="clearQueue()" class="text-xs text-rose-400 hover:text-rose-300 font-medium transition-colors">Hapus Semua</button>
+                    </div>
+                    <div id="file-queue-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Action Controls Specific to Tools -->
+                <div id="tool-controls" class="mt-6 pt-6 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-4 hidden">
+                    <div id="tool-options" class="flex items-center space-x-4">
+                        <!-- Dynamic options like quality or format selector -->
+                    </div>
+                    <button id="process-btn" onclick="executeToolAction()" class="px-7 py-3.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm rounded-2xl shadow-lg shadow-indigo-500/25 transition-all flex items-center space-x-2 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-gear"></i>
+                        <span id="process-btn-text">Proses Berkas</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result / Output Preview Container -->
+            <div id="result-container" class="bg-slate-800/80 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-8 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center mr-3">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        Hasil Pemrosesan Berkas
+                    </h3>
+                    <div id="result-actions" class="flex items-center space-x-3">
+                        <!-- Download buttons generated dynamically -->
+                    </div>
+                </div>
+                <div id="result-preview-area" class="border border-slate-700/60 rounded-2xl bg-slate-900/60 p-6 min-h-[220px] flex flex-col items-center justify-center">
+                    <!-- Result items -->
+                </div>
+            </div>
+
+            <!-- Special PDF Page Organizer Container (For Edit PDF) -->
+            <div id="editor-workspace" class="bg-slate-800/80 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-8 hidden">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center">
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 flex items-center justify-center mr-3">
+                                <i class="fa-solid fa-object-ungroup"></i>
+                            </div>
+                            Pengatur Halaman PDF (Geser Urutan / Hapus)
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1">Pindahkan posisi halaman atau hapus halaman yang tidak diperlukan.</p>
+                    </div>
+                    <button onclick="saveOrganizerPdf()" class="px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-2xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Simpan PDF Baru</span>
+                    </button>
+                </div>
+                <!-- Grid container for PDF page thumbnails -->
+                <div id="pdf-pages-organizer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-h-[500px] overflow-y-auto p-3 bg-slate-900/60 rounded-2xl border border-slate-700/60">
+                    <!-- Dynamic page cards -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ABOUT VIEW -->
+        <div id="view-about" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 hidden">
+            <div class="bg-slate-800/80 backdrop-blur-md rounded-3xl border border-slate-700/80 shadow-2xl p-8 sm:p-10">
+                <h2 class="text-3xl font-extrabold text-white mb-6">Tentang FileStudio Pro</h2>
+                <p class="text-slate-300 mb-4 leading-relaxed">
+                    FileStudio Pro adalah rangkaian alat produktivitas dokumen modern yang dirancang untuk memberikan kemudahan penuh dalam mengelola, mengonversi, dan menyunting berkas langsung di dalam peramban web Anda tanpa ketergantungan server eksternal.
+                </p>
+                <p class="text-slate-300 mb-8 leading-relaxed">
+                    Seluruh proses konversi berjalan di sisi klien (perangkat Anda) dengan teknologi JavaScript modern, menjamin keamanan privasi berkas Anda 100% aman dan rahasia.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <div class="p-6 bg-slate-900/60 rounded-2xl border border-slate-700/60 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">100% Aman & Pribadi</h4>
+                        <p class="text-xs text-slate-400">Berkas diproses secara lokal di perangkat Anda.</p>
+                    </div>
+                    <div class="p-6 bg-slate-900/60 rounded-2xl border border-slate-700/60 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">Cepat & Tanpa Instal</h4>
+                        <p class="text-xs text-slate-400">Akses langsung lewat browser kapanpun dan dimanapun.</p>
+                    </div>
+                    <div class="p-6 bg-slate-900/60 rounded-2xl border border-slate-700/60 shadow-lg">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base mb-1">Multi-Fungsi Lengkap</h4>
+                        <p class="text-xs text-slate-400">Konversi, gabung, hingga atur urutan halaman dokumen.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+        <p>&copy; 2026 FileStudio Pro. All rights reserved. Solusi Konversi & Editor Dokumen Terbaik.</p>
+    </footer>
+
+    <!-- Firebase -->
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+  import { getAnalytics, isSupported as analyticsIsSupported } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-analytics.js";
+  import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
+  import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDEaXdxnp4xlEQWhiVvK0aBW2u1DOiIXLE",
+    authDomain: "filestudio-pro.firebaseapp.com",
+    projectId: "filestudio-pro",
+    storageBucket: "filestudio-pro.firebasestorage.app",
+    messagingSenderId: "879335297847",
+    appId: "1:879335297847:web:19beb4c6d2b62a12d380b2",
+    measurementId: "G-HCZDYT41DB"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Analytics hanya diaktifkan jika browser mendukungnya.
+  analyticsIsSupported().then((supported) => {
+    if (supported) getAnalytics(app);
+  }).catch(() => {});
+
+  // Login anonim agar setiap browser memiliki identitas Firebase sendiri.
+  signInAnonymously(auth).catch((error) => {
+    console.error("Firebase Anonymous Auth gagal:", error);
+  });
+
+  // Helper Firestore: gunakan window.* agar dapat dipanggil dari script utama.
+  window.firebaseSaveData = async function(collectionName, documentId, data) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Pengguna Firebase belum siap.");
+    await setDoc(
+      doc(db, collectionName, documentId),
+      {
+        ...data,
+        ownerId: user.uid,
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  };
+
+  window.firebaseLoadData = async function(collectionName, documentId) {
+    const user = auth.currentUser;
+    if (!user) throw new Error("Pengguna Firebase belum siap.");
+    const snapshot = await getDoc(doc(db, collectionName, documentId));
+    return snapshot.exists() ? snapshot.data() : null;
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      console.log("Firebase siap. UID:", user.uid);
+      window.firebaseUser = user;
+      document.dispatchEvent(new CustomEvent("firebaseReady", {
+        detail: { uid: user.uid }
+      }));
+    }
+  });
+</script>
+
+    <script>
+        // Global State variables
+        let currentTool = null;
+        let selectedFiles = [];
+        let activePdfDoc = null;
+        let activePdfLibDoc = null;
+        let organizerPages = []; // Array of objects: { originalIndex, dataUrl }
+
+        // Navigation Switcher
+        function switchTab(tabId) {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-tools').classList.add('hidden');
+            document.getElementById('view-workspace').classList.add('hidden');
+            document.getElementById('view-about').classList.add('hidden');
+
+            ['nav-home', 'nav-tools', 'nav-about'].forEach(id => {
+                const el = document.getElementById(id);
+                if(el) {
+                    el.classList.remove('text-white', 'bg-indigo-600', 'shadow-sm');
+                    el.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-700/50');
+                }
+            });
+
+            if (tabId === 'home') {
+                document.getElementById('view-home').classList.remove('hidden');
+                document.getElementById('nav-home').classList.add('text-white', 'bg-indigo-600', 'shadow-sm');
+                document.getElementById('nav-home').classList.remove('text-slate-400', 'hover:bg-slate-700/50');
+            } else if (tabId === 'tools') {
+                document.getElementById('view-tools').classList.remove('hidden');
+                document.getElementById('nav-tools').classList.add('text-white', 'bg-indigo-600', 'shadow-sm');
+                document.getElementById('nav-tools').classList.remove('text-slate-400', 'hover:bg-slate-700/50');
+            } else if (tabId === 'about') {
+                document.getElementById('view-about').classList.remove('hidden');
+                document.getElementById('nav-about').classList.add('text-white', 'bg-indigo-600', 'shadow-sm');
+                document.getElementById('nav-about').classList.remove('text-slate-400', 'hover:bg-slate-700/50');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const toolConfigs = {
+            'pdf-to-img': {
+                title: 'PDF ke Gambar',
+                desc: 'Ubah setiap halaman PDF menjadi format gambar PNG atau JPG berkualitas tinggi.',
+                icon: 'fa-file-image',
+                color: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+                accept: '.pdf',
+                multiple: false,
+                hint: 'Pilih file dokumen PDF (.pdf)'
+            },
+            'img-to-pdf': {
+                title: 'Gambar ke PDF',
+                desc: 'Gabungkan file gambar JPG atau PNG menjadi satu dokumen PDF berurutan.',
+                icon: 'fa-images',
+                color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+                accept: 'image/png, image/jpeg',
+                multiple: true,
+                hint: 'Pilih satu atau beberapa gambar (PNG, JPG)'
+            },
+            'merge-pdf': {
+                title: 'Gabungkan PDF',
+                desc: 'Satukan beberapa file PDF menjadi satu kesatuan dokumen PDF.',
+                icon: 'fa-object-ungroup',
+                color: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+                accept: '.pdf',
+                multiple: true,
+                hint: 'Pilih beberapa file PDF (.pdf)'
+            },
+            'pdf-to-word': {
+                title: 'PDF ke Word',
+                desc: 'Ekstrak konten teks dari file PDF ke dalam format Word (.doc/.docx).',
+                icon: 'fa-file-word',
+                color: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+                accept: '.pdf',
+                multiple: false,
+                hint: 'Pilih file dokumen PDF (.pdf)'
+            },
+            'word-to-pdf': {
+                title: 'Word / Teks ke PDF',
+                desc: 'Ketik atau unggah file teks/catatan untuk disimpan langsung menjadi PDF.',
+                icon: 'fa-file-lines',
+                color: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+                accept: '.txt, .doc, .docx',
+                multiple: false,
+                hint: 'Pilih file teks (.txt) atau dokumen'
+            },
+            'edit-pdf': {
+                title: 'Atur Posisi & Hapus Halaman PDF',
+                desc: 'Susun ulang posisi halaman atau hapus halaman yang tidak diinginkan dari PDF Anda.',
+                icon: 'fa-pen-to-square',
+                color: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+                accept: '.pdf',
+                multiple: false,
+                hint: 'Pilih file PDF (.pdf) untuk diatur halamannya'
+            }
+        };
+
+        function openTool(toolKey) {
+            currentTool = toolKey;
+            selectedFiles = [];
+            organizerPages = [];
+            const config = toolConfigs[toolKey];
+            if (!config) return;
+
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-tools').classList.add('hidden');
+            document.getElementById('view-about').classList.add('hidden');
+            document.getElementById('view-workspace').classList.remove('hidden');
+
+            document.getElementById('workspace-title').textContent = config.title;
+            document.getElementById('workspace-desc').textContent = config.desc;
+            
+            const iconEl = document.getElementById('workspace-icon');
+            iconEl.className = `w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border shadow-inner ${config.color}`;
+            iconEl.innerHTML = `<i class="fa-solid ${config.icon}"></i>`;
+
+            const fileInput = document.getElementById('file-input');
+            fileInput.accept = config.accept;
+            fileInput.multiple = config.multiple;
+
+            document.getElementById('dropzone-hint').textContent = config.hint;
+            document.getElementById('file-queue-container').classList.add('hidden');
+            document.getElementById('tool-controls').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('editor-workspace').classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // File Input Handling
+        const fileInput = document.getElementById('file-input');
+        const dropzone = document.getElementById('dropzone');
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.add('drag-active');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('drag-active');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            if (!files || files.length === 0) return;
+            const config = toolConfigs[currentTool];
+            
+            if (!config.multiple && files.length > 1) {
+                selectedFiles = [files[0]];
+            } else {
+                if (config.multiple) {
+                    for (let i = 0; i < files.length; i++) {
+                        selectedFiles.push(files[i]);
+                    }
+                } else {
+                    selectedFiles = [files[0]];
+                }
+            }
+
+            renderFileQueue();
+            setupToolSpecificControls();
+        }
+
+        function clearQueue() {
+            selectedFiles = [];
+            renderFileQueue();
+            document.getElementById('file-queue-container').classList.add('hidden');
+            document.getElementById('tool-controls').classList.add('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('editor-workspace').classList.add('hidden');
+        }
+
+        function renderFileQueue() {
+            const container = document.getElementById('file-queue-container');
+            const list = document.getElementById('file-queue-list');
+            const countEl = document.getElementById('queue-count');
+
+            if (selectedFiles.length === 0) {
+                container.classList.add('hidden');
+                document.getElementById('tool-controls').classList.add('hidden');
+                return;
+            }
+
+            countEl.textContent = selectedFiles.length;
+            list.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between p-3.5 bg-slate-900/60 border border-slate-700/80 rounded-2xl text-sm shadow-sm';
+                item.innerHTML = `
+                    <div class="flex items-center space-x-3 truncate">
+                        <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <span class="font-medium text-slate-200 truncate">${file.name}</span>
+                        <span class="text-xs text-slate-500">(${(file.size / 1024).toFixed(1)} KB)</span>
+                    </div>
+                    <button onclick="removeQueueItem(${index})" class="text-slate-400 hover:text-rose-400 p-1.5 transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            container.classList.remove('hidden');
+            document.getElementById('tool-controls').classList.remove('hidden');
+        }
+
+        function removeQueueItem(index) {
+            selectedFiles.splice(index, 1);
+            renderFileQueue();
+        }
+
+        function setupToolSpecificControls() {
+            const optionsEl = document.getElementById('tool-options');
+            const btnText = document.getElementById('process-btn-text');
+            optionsEl.innerHTML = '';
+
+            if (currentTool === 'pdf-to-img') {
+                btnText.textContent = 'Konversi ke Gambar';
+                optionsEl.innerHTML = `
+                    <label class="text-xs font-semibold text-slate-300 flex items-center space-x-2">
+                        <span>Format Gambar:</span>
+                        <select id="img-format-select" class="px-3 py-2 border border-slate-700 rounded-xl text-xs bg-slate-900 text-white focus:outline-none focus:border-indigo-500">
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPG</option>
+                        </select>
+                    </label>
+                `;
+            } else if (currentTool === 'img-to-pdf') {
+                btnText.textContent = 'Buat Dokumen PDF';
+            } else if (currentTool === 'merge-pdf') {
+                btnText.textContent = 'Gabungkan Berkas PDF';
+            } else if (currentTool === 'pdf-to-word') {
+                btnText.textContent = 'Ekstrak ke Word (.docx)';
+            } else if (currentTool === 'word-to-pdf') {
+                btnText.textContent = 'Simpan sebagai PDF';
+            } else if (currentTool === 'edit-pdf') {
+                btnText.textContent = 'Buka Pengatur Halaman PDF';
+            }
+        }
+
+        async function executeToolAction() {
+            if (selectedFiles.length === 0) return;
+            const resultContainer = document.getElementById('result-container');
+            const resultPreview = document.getElementById('result-preview-area');
+            const resultActions = document.getElementById('result-actions');
+            
+            resultContainer.classList.add('hidden');
+            resultPreview.innerHTML = `<div class="flex flex-col items-center py-8"><div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-3"></div><p class="text-xs font-semibold text-slate-400">Sedang memproses dokumen...</p></div>`;
+            resultContainer.classList.remove('hidden');
+            resultActions.innerHTML = '';
+
+            try {
+                if (currentTool === 'pdf-to-img') {
+                    await handlePdfToImg(resultPreview, resultActions);
+                } else if (currentTool === 'img-to-pdf') {
+                    await handleImgToPdf(resultPreview, resultActions);
+                } else if (currentTool === 'merge-pdf') {
+                    await handleMergePdf(resultPreview, resultActions);
+                } else if (currentTool === 'pdf-to-word') {
+                    await handlePdfToWord(resultPreview, resultActions);
+                } else if (currentTool === 'word-to-pdf') {
+                    await handleWordToPdf(resultPreview, resultActions);
+                } else if (currentTool === 'edit-pdf') {
+                    resultContainer.classList.add('hidden');
+                    await initPdfOrganizer(selectedFiles[0]);
+                }
+            } catch (err) {
+                console.error(err);
+                resultPreview.innerHTML = `<p class="text-sm text-rose-400 font-medium">Terjadi kesalahan saat memproses berkas: ${err.message}</p>`;
+            }
+        }
+
+        // 1. PDF to Image Converter
+        async function handlePdfToImg(previewArea, actionsArea) {
+            const file = selectedFiles[0];
+            const format = document.getElementById('img-format-select').value;
+            const arrayBuffer = await file.arrayBuffer();
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            const pdfDoc = await loadingTask.promise;
+            const numPages = pdfDoc.numPages;
+
+            previewArea.innerHTML = '<div class="flex flex-wrap gap-4 justify-center w-full max-h-72 overflow-y-auto p-2"></div>';
+            const gridContainer = previewArea.firstChild;
+
+            const zip = new JSZip();
+            const imgFolder = zip.folder("pdf_images");
+
+            for (let i = 1; i <= numPages; i++) {
+                const page = await pdfDoc.getPage(i);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+
+                await page.render({ canvasContext: context, viewport: viewport }).promise;
+                const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+                const dataUrl = canvas.toDataURL(mimeType, 0.9);
+
+                const thumbWrapper = document.createElement('div');
+                thumbWrapper.className = 'relative bg-slate-800/80 border border-slate-700 rounded-2xl p-3 shadow-md flex flex-col items-center';
+                thumbWrapper.innerHTML = `
+                    <img src="${dataUrl}" class="h-28 object-contain rounded-xl">
+                    <p class="text-xs text-center text-slate-400 mt-2 font-medium">Halaman ${i}</p>
+                `;
+                gridContainer.appendChild(thumbWrapper);
+
+                const base64Data = dataUrl.split(',')[1];
+                imgFolder.file(`halaman_${i}.${format}`, base64Data, { base64: true });
+            }
+
+            const content = await zip.generateAsync({ type: "blob" });
+            const zipUrl = URL.createObjectURL(content);
+
+            actionsArea.innerHTML = `
+                <button onclick="promptAndDownload('${zipUrl}', 'hasil_konversi_gambar.zip')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh Semua (.zip)</span>
+                </button>
+            `;
+        }
+
+        // 2. Image to PDF Converter
+        async function handleImgToPdf(previewArea, actionsArea) {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+            previewArea.innerHTML = '<div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full p-2 max-h-72 overflow-y-auto"></div>';
+            const gridContainer = previewArea.firstChild;
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                const file = selectedFiles[i];
+                const dataUrl = await readFileAsDataURL(file);
+
+                if (i > 0) pdf.addPage();
+                
+                const img = new Image();
+                img.src = dataUrl;
+                await new Promise((resolve) => { img.onload = resolve; });
+
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                const ratio = Math.min(pageWidth / img.width, pageHeight / img.height);
+                const imgWidth = img.width * ratio * 0.9;
+                const imgHeight = img.height * ratio * 0.9;
+                const posX = (pageWidth - imgWidth) / 2;
+                const posY = (pageHeight - imgHeight) / 2;
+
+                pdf.addImage(dataUrl, 'JPEG', posX, posY, imgWidth, imgHeight);
+
+                gridContainer.innerHTML += `
+                    <div class="bg-slate-800/80 p-3 border border-slate-700 rounded-2xl text-center shadow-md flex flex-col items-center">
+                        <img src="${dataUrl}" class="h-20 mx-auto object-contain rounded-xl mb-2">
+                        <p class="text-xs text-slate-300 truncate w-full font-medium">${file.name}</p>
+                    </div>
+                `;
+            }
+
+            const pdfBlob = pdf.output('blob');
+            const pdfUrl = URL.createObjectURL(pdfBlob);
+
+            actionsArea.innerHTML = `
+                <button onclick="promptAndDownload('${pdfUrl}', 'gabungan_gambar.pdf')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh PDF</span>
+                </button>
+            `;
+        }
+
+        // 3. Merge PDF
+        async function handleMergePdf(previewArea, actionsArea) {
+            const { PDFDocument } = PDFLib;
+            const mergedPdf = await PDFDocument.create();
+
+            previewArea.innerHTML = '<div class="space-y-2.5 w-full max-w-md max-h-60 overflow-y-auto pr-1"></div>';
+            const listContainer = previewArea.firstChild;
+
+            for (let file of selectedFiles) {
+                const buffer = await file.arrayBuffer();
+                const pdf = await PDFDocument.load(buffer);
+                const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPages().map((_, i) => i));
+                copiedPages.forEach((page) => mergedPdf.addPage(page));
+
+                listContainer.innerHTML += `
+                    <div class="p-3.5 bg-slate-800/80 border border-slate-700 rounded-2xl flex items-center justify-between text-xs shadow-md">
+                        <span class="font-semibold text-slate-200 flex items-center"><i class="fa-solid fa-file-pdf text-rose-400 mr-2.5 text-base"></i> ${file.name}</span>
+                        <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-1 rounded-xl">Berhasil</span>
+                    </div>
+                `;
+            }
+
+            const mergedPdfBytes = await mergedPdf.save();
+            const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+
+            actionsArea.innerHTML = `
+                <button onclick="promptAndDownload('${url}', 'dokumen_gabungan.pdf')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh PDF Gabungan</span>
+                </button>
+            `;
+        }
+
+        // 4. PDF to Word
+        async function handlePdfToWord(previewArea, actionsArea) {
+            const file = selectedFiles[0];
+            const arrayBuffer = await file.arrayBuffer();
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            const pdfDoc = await loadingTask.promise;
+            
+            let fullText = '';
+            for (let i = 1; i <= pdfDoc.numPages; i++) {
+                const page = await pdfDoc.getPage(i);
+                const textContent = await page.getTextContent();
+                const pageText = textContent.items.map(item => item.str).join(' ');
+                fullText += `--- Halaman ${i} ---\n\n${pageText}\n\n`;
+            }
+
+            previewArea.innerHTML = `
+                <div class="w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 max-h-60 overflow-y-auto font-mono text-xs text-slate-300 whitespace-pre-wrap shadow-inner">
+                    ${fullText.substring(0, 1500)}...
+                </div>
+            `;
+
+            const blob = new Blob([fullText], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+
+            actionsArea.innerHTML = `
+                <button onclick="promptAndDownload('${url}', 'hasil_ekstrak_word.doc')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh Dokumen (.doc)</span>
+                </button>
+            `;
+        }
+
+        // 5. Word to PDF
+        async function handleWordToPdf(previewArea, actionsArea) {
+            const file = selectedFiles[0];
+            const text = await file.text();
+            
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF();
+            
+            pdf.setFont("helvetica");
+            pdf.setFontSize(12);
+            
+            const lines = pdf.splitTextToSize(text, 180);
+            let cursorY = 20;
+
+            for (let i = 0; i < lines.length; i++) {
+                if (cursorY > 270) {
+                    pdf.addPage();
+                    cursorY = 20;
+                }
+                pdf.text(lines[i], 15, cursorY);
+                cursorY += 7;
+            }
+
+            previewArea.innerHTML = `
+                <div class="p-6 bg-slate-800/80 border border-slate-700 rounded-2xl text-center shadow-md">
+                    <i class="fa-solid fa-file-pdf text-rose-400 text-4xl mb-3"></i>
+                    <p class="text-xs font-bold text-slate-200">${file.name} berhasil dikonversi ke PDF</p>
+                </div>
+            `;
+
+            const pdfBlob = pdf.output('blob');
+            const url = URL.createObjectURL(pdfBlob);
+
+            actionsArea.innerHTML = `
+                <button onclick="promptAndDownload('${url}', 'hasil_konversi.pdf')" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-emerald-500/25 transition-all flex items-center space-x-2">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh PDF</span>
+                </button>
+            `;
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // 6. PDF Page Organizer (Reorder & Delete Pages)
+        async function initPdfOrganizer(file) {
+            document.getElementById('editor-workspace').classList.remove('hidden');
+            const arrayBuffer = await file.arrayBuffer();
+            
+            const { PDFDocument } = PDFLib;
+            activePdfLibDoc = await PDFDocument.load(arrayBuffer);
+
+            const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+            activePdfDoc = await loadingTask.promise;
+            
+            organizerPages = [];
+            for (let i = 1; i <= activePdfDoc.numPages; i++) {
+                const page = await activePdfDoc.getPage(i);
+                const viewport = page.getViewport({ scale: 1.0 });
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+                await page.render({ canvasContext: context, viewport: viewport }).promise;
+                organizerPages.push({
+                    originalIndex: i - 1,
+                    dataUrl: canvas.toDataURL('image/png')
+                });
+            }
+
+            renderOrganizerGrid();
+        }
+
+        function renderOrganizerGrid() {
+            const grid = document.getElementById('pdf-pages-organizer-grid');
+            grid.innerHTML = '';
+
+            organizerPages.forEach((pageObj, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-800 border border-slate-700/80 rounded-2xl p-3 flex flex-col items-center shadow-lg relative group';
+                card.innerHTML = `
+                    <div class="absolute top-2 left-2 bg-slate-900/80 text-indigo-400 font-bold text-xs px-2 py-1 rounded-lg border border-slate-700">
+                        Hal ${idx + 1}
+                    </div>
+                    <img src="${pageObj.dataUrl}" class="h-32 object-contain rounded-xl my-2 shadow">
+                    <div class="flex items-center justify-between w-full mt-2 gap-1">
+                        <div class="flex items-center space-x-1">
+                            <button onclick="movePage(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-slate-200 text-xs flex items-center justify-center transition-colors" title="Geser Kiri"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button onclick="movePage(${idx}, 1)" ${idx === organizerPages.length - 1 ? 'disabled' : ''} class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-30 text-slate-200 text-xs flex items-center justify-center transition-colors" title="Geser Kanan"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <button onclick="deleteOrganizerPage(${idx})" class="px-2.5 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 rounded-lg text-xs font-semibold transition-colors flex items-center space-x-1"><i class="fa-solid fa-trash-can"></i><span>Hapus</span></button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function movePage(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= organizerPages.length) return;
+            const temp = organizerPages[index];
+            organizerPages[index] = organizerPages[targetIndex];
+            organizerPages[targetIndex] = temp;
+            renderOrganizerGrid();
+        }
+
+        function deleteOrganizerPage(index) {
+            if (organizerPages.length <= 1) {
+                alert('Dokumen PDF minimal harus menyisakan 1 halaman.');
+                return;
+            }
+            organizerPages.splice(index, 1);
+            renderOrganizerGrid();
+        }
+
+        async function saveOrganizerPdf() {
+            const { PDFDocument } = PDFLib;
+            const newPdf = await PDFDocument.create();
+
+            const indicesToCopy = organizerPages.map(p => p.originalIndex);
+            const copiedPages = await newPdf.copyPages(activePdfLibDoc, indicesToCopy);
+            copiedPages.forEach(page => newPdf.addPage(page));
+
+            const pdfBytes = await newPdf.save();
+            const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+
+            promptAndDownload(url, 'pdf_teratur.pdf');
+        }
+
+        // Custom Modal / Prompt for naming file before downloading
+        function promptAndDownload(fileUrl, defaultFilename) {
+            // Remove existing modal if any
+            const existingModal = document.getElementById('custom-filename-modal');
+            if (existingModal) existingModal.remove();
+
+            const modal = document.createElement('div');
+            modal.id = 'custom-filename-modal';
+            modal.className = 'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4';
+            modal.innerHTML = `
+                <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl transform transition-all">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-pen"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-white">Beri Nama Berkas</h3>
+                            <p class="text-xs text-slate-400">Masukkan nama file baru sebelum diunduh.</p>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Nama Berkas:</label>
+                        <input type="text" id="custom-file-name-input" value="${defaultFilename}" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-indigo-500">
+                    </div>
+                    <div class="flex items-center justify-end space-x-3">
+                        <button onclick="closeFilenameModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl transition-colors">Batal</button>
+                        <button onclick="confirmAndDownload('${fileUrl}')" class="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-500/25 transition-all">Unduh Sekarang</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            setTimeout(() => {
+                const input = document.getElementById('custom-file-name-input');
+                if (input) {
+                    input.focus();
+                    // Select filename without extension for easy editing
+                    const dotIdx = defaultFilename.lastIndexOf('.');
+                    if (dotIdx > 0) input.setSelectionRange(0, dotIdx);
+                }
+            }, 100);
+        }
+
+        function closeFilenameModal() {
+            const modal = document.getElementById('custom-filename-modal');
+            if (modal) modal.remove();
+        }
+
+        function confirmAndDownload(fileUrl) {
+            const input = document.getElementById('custom-file-name-input');
+            let filename = input ? input.value.trim() : 'download';
+            if (!filename) filename = 'berkas_hasil';
+
+            const a = document.createElement('a');
+            a.href = fileUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            closeFilenameModal();
+        }
+    </script>
+</body>
+</html>
